@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Furniture Manufacturers - 1957</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700;900&family=Space+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-crema: #F2EFE5;      
+            --color-azul-pop: #0750A4;   
+            --color-rojo-pop: #E32636;   
+            --color-rosa-pop: #F29A9D;   
+            --color-amarillo-pop: #FFD600; 
+            --color-oscuro: #111111;     
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-crema); 
+            color: var(--color-oscuro);
+        }
+        
+        /* BARRA SUPERIOR */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 40px; background-color: var(--color-crema); 
+            border-bottom: 2px solid var(--color-azul-pop);
+        }
+        .logo { font-weight: 900; font-size: 1.2rem; letter-spacing: -0.5px; color: var(--color-azul-pop); }
+        .fadu-text { font-weight: 700; font-size: 1rem; color: var(--color-azul-pop); letter-spacing: -0.5px; }
+
+        /* PORTADA (HERO) */
+        .hero {
+            background-color: var(--color-azul-pop);
+            position: relative; padding: 40px 20px 100px;
+            display: flex; flex-direction: column; align-items: center;
+            overflow: hidden; min-height: 70vh;
+        }
+        
+        .titulo-gigante {
+            font-family: 'Anton', sans-serif; font-size: 13vw; line-height: 0.85;
+            color: var(--color-rosa-pop); margin: 0; text-align: center;
+            text-transform: uppercase; z-index: 1; letter-spacing: -2px;
+        }
+
+        .imagen-central {
+            position: absolute; top: 55%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%; max-width: 800px; z-index: 2;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.4));
+            pointer-events: none;
+        }
+
+        .hero-contenido {
+            position: relative; z-index: 3; width: 100%; max-width: 1200px;
+            display: flex; justify-content: flex-end; margin-top: 50px;
+        }
+        .hero-texto { max-width: 400px; color: var(--color-crema); text-align: right; }
+        .hero-texto h2 { font-size: 1.8rem; font-weight: 900; line-height: 1.1; margin: 0; }
+
+        /* FRANJA AMARILLA INFERIOR */
+        .franja-acceso {
+            background-color: var(--color-amarillo-pop);
+            width: 100%;
+            padding: 35px 20px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .link-franja {
+            font-family: 'Anton', sans-serif;
+            font-size: 3.5vw; 
+            color: var(--color-azul-pop);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .link-franja { font-size: 2rem; }
+        }
+
+        .link-franja:hover {
+            transform: scale(1.03);
+            color: var(--color-rosa-pop);
+        }
+
+        /* SECCIÓN SOBRE LA EXPOSICIÓN */
+        .about-section { 
+            padding: 90px 40px 60px; 
+            display: flex; flex-direction: column; 
+            align-items: center; 
+            text-align: center; 
+        }
+        
+        .texto-enorme-gris {
+            font-size: 3.5vw; font-weight: 900; line-height: 1; letter-spacing: -1.5px;
+            color: var(--color-rojo-pop); 
+            margin-bottom: 40px; max-width: 900px;
+        }
+        
+        .texto-maquina {
+            font-family: 'Space Mono', monospace; font-size: 0.95rem;
+            max-width: 600px; line-height: 1.6; color: var(--color-oscuro);
+            text-align: justify; 
+        }
+
+        /* SECCIÓN DE LA COLECCIÓN */
+        .bestsellers-encabezado {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            padding: 40px 40px 15px;
+            border-top: 2px solid var(--color-azul-pop);
+        }
+        
+        .bestsellers-encabezado h3 { 
+            font-size: 1.5rem; 
+            margin: 0; font-weight: 900; letter-spacing: -0.5px; text-transform: uppercase; color: var(--color-azul-pop);
+        }
+        
+        .grilla-productos {
+            display: flex; width: 100%; min-height: 450px; flex-wrap: wrap;
+        }
+        
+        .producto {
+            flex: 1; min-width: 250px; padding: 25px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            font-weight: 900; font-size: 0.95rem; letter-spacing: -0.5px;
+            transition: transform 0.3s ease; text-decoration: none; cursor: pointer;
+        }
+        .producto:hover { transform: translateY(-10px); }
+        
+        .c-rojo { background-color: var(--color-rojo-pop); color: var(--color-crema); }
+        .c-azul { background-color: var(--color-azul-pop); color: var(--color-rosa-pop); }
+        .c-amarillo { background-color: var(--color-amarillo-pop); color: var(--color-azul-pop); }
+        .c-rosa { background-color: var(--color-rosa-pop); color: var(--color-rojo-pop); }
+        
+        .producto-top { display: flex; justify-content: space-between; text-transform: uppercase; }
+        .producto-bottom { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; }
+        
+        .silla-wrapper {
+            background-color: white;
+            border-radius: 50%;
+            width: 180px; height: 180px;
+            margin: 30px auto; 
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .silla-img {
+            max-width: 85%; max-height: 85%; object-fit: contain;
+            mix-blend-mode: multiply; filter: contrast(1.1);
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-oscuro);
+            border-top: 1px solid rgba(7, 80, 164, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">REALIDADES EXTENDIDAS</div>
+        <div class="fadu-text">S2 2026 - FADU</div>
+    </nav>
+
+    <!-- PORTADA AZUL -->
+    <section class="hero">
+        <h1 class="titulo-gigante">FURNITURE<br>MANUFACTURERS</h1>
+        
+        <img src="imagenprincipal.png" alt="Furniture Manufacturers" class="imagen-central">
+
+        <div class="hero-contenido">
+            <div class="hero-texto">
+                <h2>exposición inmersiva - 1957</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- FRANJA AMARILLA INFERIOR -->
+    <div class="franja-acceso">
+        <a href="https://c3695277-eng.github.io/londressss/" target="_blank" class="link-franja">
+            ENTER THE EXHIBITION ↗
+        </a>
+    </div>
+
+    <!-- SECCIÓN SOBRE LA EXPOSICIÓN -->
+    <section class="about-section">
+        <div class="texto-enorme-gris">
+            Una arquitectura imaginada,<br>
+            una experiencia por descubrir.
+        </div>
+
+        <div class="texto-maquina">
+            Londres, 1960. El proyecto <strong>Furniture Manufacturers Association</strong>, diseñado por Michael Webb, cobra vida a través de una experiencia inmersiva que transforma una arquitectura nunca construida en un espacio explorable.<br><br>
+            
+            Una exposición de sillas icónicas de mediados del siglo XX invita al visitante a recorrer el edificio, descubrir su arquitectura experimental y sumergirse en el espíritu innovador de los años sesenta.<br><br>
+            
+            <strong>Un viaje entre arquitectura, diseño y realidad virtual, donde lo imaginado se vuelve habitable.</strong>
+        </div>
+    </section>
+
+    <!-- THE COLLECTION -->
+    <div class="bestsellers-encabezado">
+        <h3>THE COLLECTION / 1960</h3>
+        <a href="https://chairlines.edu.uy/#home" target="_blank" style="font-weight: bold; font-size: 0.9rem; color: var(--color-azul-pop); text-decoration: none;">
+            Ver catálogo completo ↗
+        </a>
+    </div>
+    
+    <div class="grilla-productos">
+        <!-- 1. Lounge Chair + Ottoman (ROJO) -->
+        <a href="https://chairlines.edu.uy/project/lounge-chair-ottoman/" target="_blank" class="producto c-rojo">
+            <div class="producto-top"><span>LOUNGE CHAIR</span> <span>♡</span></div>
+            <div class="silla-wrapper">
+                <img src="https://chairlines.edu.uy/img/thumbs/38.jpg" alt="Lounge Chair + Ottoman" class="silla-img">
+            </div>
+            <div class="producto-bottom"><span>Charles & Ray Eames</span> <span>1956</span></div>
+        </a>
+        
+        <!-- 2. DSX Plastic Side Chair (AZUL) -->
+        <a href="https://chairlines.edu.uy/project/dsx-plastic-side-chair/" target="_blank" class="producto c-azul">
+            <div class="producto-top"><span>DSX PLASTIC</span> <span>♡</span></div>
+            <div class="silla-wrapper">
+                <img src="https://chairlines.edu.uy/img/thumbs/28.jpg" alt="DSX Plastic Side Chair" class="silla-img">
+            </div>
+            <div class="producto-bottom"><span>Charles & Ray Eames</span> <span>1950</span></div>
+        </a>
+        
+        <!-- 3. Paimio Lounge Chair (AMARILLO) - CORREGIDO -->
+        <a href="https://chairlines.edu.uy/project/paimio-lounge-chair-model-no-41/" target="_blank" class="producto c-amarillo">
+            <div class="producto-top"><span>PAIMIO LOUNGE</span> <span>♡</span></div>
+            <div class="silla-wrapper">
+                <img src="https://chairlines.edu.uy/img/thumbs/17.jpg" alt="Paimio Lounge Chair" class="silla-img">
+            </div>
+            <div class="producto-bottom"><span>Alvar Aalto</span> <span>1931</span></div>
+        </a>
+        
+        <!-- 4. LCW (ROSA) -->
+        <a href="https://chairlines.edu.uy/project/lcw-lounge-chair-wood/" target="_blank" class="producto c-rosa">
+            <div class="producto-top"><span>LCW WOOD</span> <span>♡</span></div>
+            <div class="silla-wrapper">
+                <img src="https://chairlines.edu.uy/img/thumbs/23.jpg" alt="LCW Chair" class="silla-img">
+            </div>
+            <div class="producto-bottom"><span>Charles & Ray Eames</span> <span>1945</span></div>
+        </a>
+    </div>
+
+    <!-- CRÉDITOS DEL EQUIPO -->
+    <footer>
+        Camila Noechwicz - Carmela Odriozola - Belén Perdigón - Martina Perdomo - Carol Popovits - Lucía Sánchez
+    </footer>
+
+</body>
+</html>
